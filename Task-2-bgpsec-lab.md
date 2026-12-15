@@ -29,7 +29,7 @@ The fields are documented in [Datasets](Datasets.md#router-path-records). The tw
 
 **Task 2.3.** Each link is captured separately, so you can see exactly what one AS hands to the next. Compare the number of AS hops on each link with the number of signatures.
 
-**Task 2.4.** Before you run the forgery, predict both axes for the forged route. Then answer Q11 by applying plain BGP's best-path rules to the two paths, and Q12 by asking which AS would have had to sign what, naming which neighbor.
+**Task 2.4.** Before you run the forgery, predict both axes for the forged route. Then answer Q6 by applying plain BGP's best-path rules to the two paths, and Q7 by asking which AS would have had to sign what, naming which neighbor.
 
 **Task 2.5.** Watch what does *not* happen when the certificate is revoked: whether any router is reconfigured, and whether any session resets. Note where the change was made and how it reached the routers.
 
@@ -51,11 +51,11 @@ The fields are documented in [Datasets](Datasets.md#router-path-records). The tw
 
 ## What Your Write-Up Should Address
 
-- **Q11** — which of the two paths plain BGP would prefer, and the best-path rule that decides it.
-- **Q12** — which signature the forged path is missing, who would have had to make it, and why AS64666 cannot.
-- **Q13** — why each signature names its recipient, and what an AS could do if it did not.
-- **Q14** — whether the two verdicts in Task 2.4 are both correct, and what claim each validator tested.
-- **Q15** — who gained the power to remove routes, one way it is necessary, and one way it is a risk.
-- **Q16** — the two strongest reasons for BGPsec's tiny real-world footprint, argued from what you observed, and why an attacker on a partially deployed internet needs no forged signatures.
+- **Q6** — which of the two paths plain BGP would prefer, and the best-path rule that decides it.
+- **Q7** — which signature the forged path is missing, who would have had to make it, and why AS64666 cannot.
+- **Q8** — why each signature names its recipient, and what an AS could do if it did not.
+- **Q9** — whether the two verdicts in Task 2.4 are both correct, and what claim each validator tested.
+- **Q10** — who gained the power to remove routes, one way it is necessary, and one way it is a risk.
+- **Q11** — the two strongest reasons for BGPsec's tiny real-world footprint, argued from what you observed, and why an attacker on a partially deployed internet needs no forged signatures.
 
 [README](README.md) | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Containerlab](Containerlab.md) | [Tasks](Tasks.md) | [Task 1](Task-1-concepts.md) | Task 2 ⮕ | [Notebook](nids-bgpsec.ipynb)

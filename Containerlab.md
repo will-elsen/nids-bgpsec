@@ -2,13 +2,11 @@
 
 # Containerlab and labkit Guide
 
-This guide covers the two tools the lab is built on: **containerlab**, which runs the routers as containers joined by virtual links, and **labkit**, the small Python library the notebook uses to drive them. You will not need to type containerlab commands yourself — `labkit` runs them — but knowing what is underneath explains what the notebook's cells are doing and how to recover when something goes wrong.
-
----
+This guide covers the two tools the lab is built on: **containerlab**, which runs a virtual internet with routers as containers joined by virtual links, and **labkit**, a small Python library used to inerface with **containerlab** programatically. You will use labkit to interface with the **containerlab**, but understanding how the lab works will help you understand the exercises and how to debug your lab.
 
 ## 1. What containerlab is
 
-[Containerlab](https://containerlab.dev) deploys networks of containerized routers from a topology file. Each router is a Docker container, and each link between two routers is its own virtual point-to-point wire (a veth pair), so capturing on one link shows exactly what one AS hands to the next.
+[Containerlab](https://containerlab.dev) deploys networks of containerized routers from a topology file. Each router is a Docker container, and each link between two routers is its own virtual point-to-point wire (a veth pair), which can be observed to record traffic going between AS.
 
 ### 1.1 The lab's topology
 
@@ -33,24 +31,22 @@ The lab has four configurations, which `lab.set_part()` switches between without
 | `c` | full BGPsec: every router signs and verifies |
 | `d` | partial deployment: the origin speaks plain BGP, everyone else BGPsec |
 
----
-
 ## 2. Running the lab in a GitHub Codespace
 
-The lab needs Linux, Docker, and containerlab. The repository ships a devcontainer that provides all three in a GitHub Codespace, so you need only a browser.
+The lab needs Linux, Docker, and containerlab. The repository provides all three in Github Codespaces. Access it in your browser according to the instructions below.
 
 ### 2.1 Creating the Codespace
 
 1. On the repository's GitHub page: **Code → Codespaces → Create codespace on main**. Pick a **4-core** machine if you are offered a choice.
-2. The editor opens while setup continues in a terminal panel. The setup script installs the notebook's Python packages, loads the router images, and pre-pulls the RPKI images — a few minutes.
+2. The editor opens while setup continues in a terminal panel. The setup script installs the notebook's Python packages, loads the router images, and pre-pulls the RPKI images. This may take a few minutes.
 3. Wait for the terminal to print `=== done — open nids-bgpsec.ipynb and run it from the top ===`.
 4. Open `nids-bgpsec.ipynb`, select the **Python 3** kernel when asked, and run it from the top.
 
-> **Gotcha:** Opening the notebook before setup finishes is the classic mistake: cells fail with missing images that were still loading. Wait for the `done` line.
+> **Careful:** If you run the notebook before the lab has finished loading, cells fail with missing images. Wait for the `done` line before running anything.
 
-### 2.2 When setup fails partway
+### 2.2 If setup fails partway
 
-A network hiccup during the image download is the usual cause. Open a terminal and re-run the setup script — it is safe to repeat and picks up whatever is missing:
+If something fails during setup, open a terminal and re-run the setup script. It is safe to repeat and will repair whatever is missing.
 
 ```bash
 bash .devcontainer/postCreate.sh
@@ -60,17 +56,15 @@ If the image download fails entirely, the script builds the images from source i
 
 ### 2.3 The stop-and-resume rule
 
-> **Gotcha:** If your Codespace was **stopped and resumed** — closing the tab for a while is enough, because idle Codespaces stop automatically — the containers come back up but the virtual wires between them do not. Everything shows green and nothing reports an error, but no routes move. The fix is always the same: re-run the `lab.deploy()` cell. It tears down whatever half-state exists and rebuilds cleanly in 2–3 minutes.
+> **Gotcha:** If your Codespace was **stopped and resumed**, which happens if you close your tab for long enough, the containers will come back up but the virtual wires between them will not. You will not see an error, but since the links are down nothing will move. To fix, rerun the `lab.deploy()` cell and wait for it to complete. This may take 2-3 minutes.
 
 ### 2.4 Quota
 
-GitHub's free tier includes 120 core-hours a month, so a 4-core machine gives you roughly 30 hours of lab time. Stop the Codespace when you are done (**Codespaces → Stop**) rather than leaving it idle.
-
----
+GitHub's free tier includes 120 core-hours a month, so a 4-core machine gives you roughly 30 hours of lab time. Stop the Codespace when you are done (**Codespaces → Stop**) rather than leaving it idle. If you run out of codespaces time somehow, talk to your Professor or TA and we can figure something out.
 
 ## 3. labkit: the notebook's driving library
 
-The notebook imports it once — `import labkit as lab` — and every cell goes through it. Its helpers **poll rather than sleep**: a cell that seems to hang is usually waiting for BGP to converge, and returns the moment it has.
+The notebook imports it (`import labkit as lab`), and each cell uses it to interface with the lab. Its helpers **poll the network**, waiting for BGP to converge before it can return.
 
 ### 3.1 Setup and teardown
 
@@ -126,8 +120,6 @@ The `Route` fields are documented in [Datasets](Datasets.md#router-path-records)
 
 `lab.check(claim, ok, detail)` prints one `[PASS]` or `[FAIL]` line naming what it verified, and `lab.checkpoint(name)` summarizes the checks since the last checkpoint. A checkpoint with a failure tells you to fix it before moving on: later steps build on earlier ones.
 
----
-
 ## 4. Timings
 
 | Cell | Time | What it is doing |
@@ -138,19 +130,15 @@ The `Route` fields are documented in [Datasets](Datasets.md#router-path-records)
 
 The whole notebook takes 45–60 minutes, most of it reading and answering.
 
----
-
 ## 5. Troubleshooting
 
-> **Gotcha:** **Nothing moves after a break.** Your Codespace was stopped and resumed (section 2.3). Re-run `lab.deploy()`.
+If: **You take a break and come back.** Your Codespace was stopped and resumed (section 2.3). Re-run `lab.deploy()`.
 
-> **Gotcha:** **`undefined` validation states.** You looked at a route before the validator answered for it. Use the `wait_for_*` helpers, or re-run the observation cell a few seconds later.
+If: you have **`undefined` validation states.** You looked at a route before the validator answered for it. Use the `wait_for_*` helpers, or re-run the observation cell a few seconds later.
 
-> **Gotcha:** **Never use `docker restart` on a lab container.** The virtual wires do not survive it and the failure is silent. `lab.deploy()` recovers from it.
+**Never use `docker restart` on a lab container.** The virtual wires do not survive it and the failure is silent. Rerun `lab.deploy()` to recover.
 
-> **Gotcha:** **A step ran out of order.** Every observation cell is safe to re-run. If the lab is in a state you cannot explain, `lab.status()` shows every session and route on one screen, and `lab.deploy()` followed by the notebook from the top is the full reset.
-
----
+If: **You ran a step out of order.** Every observation cell is safe to re-run. If the lab is in a state you cannot explain, `lab.status()` shows every session and route on one screen. If you run `lab.deploy()` and the rest of the notebook from the top, that will reset the lab.
 
 ## 6. Going further
 

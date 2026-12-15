@@ -1,20 +1,10 @@
 README ⮕ | [Introduction](Introduction.md) | [Datasets](Datasets.md) | [Containerlab](Containerlab.md) | [Tasks](Tasks.md) | [Task 1](Task-1-concepts.md) | [Task 2](Task-2-bgpsec-lab.md) | [Notebook](nids-bgpsec.ipynb)
 
-### [Network Infrastructure Data Science (NIDS) Assignment]
-
----
-
-# BGPsec: Signing the Whole Path
-
-**GitHub:** https://github.com/CAIDA/nids-bgpsec
-
-## Authors
-
-Will Elsen
+# BGPsec
 
 ## Learning Objectives
 
-This assignment introduces BGPsec, the extension that protects the entire AS_PATH of a BGP route with a chain of per-hop signatures, and explains why its deployment has lagged so far behind route origin validation. You will run BGPsec for real: you will learn containerlab, which runs a network of containerized routers joined by virtual links, and labkit, the Python library that drives this lab. You will deploy a six-AS internet with its own RPKI, watch signature chains grow hop by hop on the wire, defeat a path forgery, revoke a router certificate, and see first-hand why partial deployment yields so little. Afterwards you will be able to explain what a BGPsec signature commits to, why a forged path fails validation while still passing origin validation, and why BGPsec has barely deployed.
+[REWORK]
 
 ## Overview
 
@@ -28,7 +18,7 @@ Start by reading **Introduction** to get the conceptual background. **Datasets**
   - Detailed setup instructions: [Containerlab guide, section 2](Containerlab.md#2-running-the-lab-in-a-github-codespace)
   - run every cell in order; each step ends in a checkpoint that must pass
   - answer all questions
-- step 6 download your working notebook and replace ⬅ deliverable
+- step 6 download your working notebook and replace
 - step 7 commit and push to github
 
 ### Directory Structure
