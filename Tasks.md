@@ -10,7 +10,7 @@ Complete the tasks below in order. All tasks are performed inside [nids-bgpsec.i
 
 The lab runs in a **GitHub Codespace** because it needs Docker and containerlab, which the Codespace provides. [Containerlab guide, section 2](Containerlab.md#2-running-the-lab-in-a-github-codespace) walks through every step.
 
-- step 1. Open this repository on GitHub and create a Codespace: **Code → Codespaces → Create codespace on main**, choosing a **4-core** machine if offered
+- step 1. Open this repository on GitHub and create a Codespace: **Green Code Button → Codespaces → Create codespace on main**, choosing a **4-core** machine if offered a choice.
 - step 2. Wait for the setup script in the terminal to print `=== done — open nids-bgpsec.ipynb and run it from the top ===`
 - step 3. Open `nids-bgpsec.ipynb`, select the **Python 3** kernel, and run the Task 0 cells
 - `lab.preflight()` prints `Preflight passed — you can deploy.`
